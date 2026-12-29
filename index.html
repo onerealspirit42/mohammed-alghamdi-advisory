@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محمد الغامدي — إعداد دراسات الجدوى والملفات التعريفية والعروض الاستثمارية</title>
+<meta name="description" content="إعداد دراسات جدوى اقتصادية ومالية للسوق السعودي (مع نماذج Excel بمعادلات حية)، ملفات تعريفية للشركات، وعروض استثمارية جاهزة للعرض على المستثمرين وجهات التمويل.">
+<meta name="theme-color" content="#FAF9F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF9F5;
+  --surface: #F1EFE8;
+  --ink: #16221D;
+  --muted: #53605A;
+  --accent: #164638;
+  --accent-hover: #10352A;
+  --accent-ink: #FAF9F5;
+  --bronze: #9A7438;
+  --bronze-soft: rgba(154, 116, 56, 0.12);
+  --border: rgba(22, 34, 29, 0.12);
+  --font: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.8 var(--font);
+  letter-spacing: 0 !important;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, a, span, li, button, label, select, input {
+  letter-spacing: 0 !important;
+}
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.4;
+  padding-block: 3px;
+  overflow: visible !important;
+  text-wrap: balance;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
+.num { font-family: var(--mono); font-variant-numeric: lining-nums tabular-nums; direction: ltr; unicode-bidi: isolate; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Navigation */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(250, 249, 245, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav__bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 68px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+.brand__mark {
+  width: 32px; height: 32px; border-radius: 6px;
+  background: var(--accent); color: var(--accent-ink);
+  display: grid; place-items: center; font: 700 14px/1 var(--mono);
+  border: 1.5px solid var(--ink);
+}
+.nav__links { display: flex; align-items: center; gap: 24px; font-size: 14.5px; font-weight: 500; color: var(--muted); }
+.nav__links a:hover { color: var(--ink); }
+.nav__actions { display: flex; align-items: center; gap: 10px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 20px; border-radius: 6px;
+  font: 600 14.5px/1 var(--font); cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+.btn--primary {
+  background: var(--accent); color: var(--accent-ink);
+  border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+}
+.btn--primary:hover { background: var(--accent-hover); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.btn--secondary {
+  background: #ffffff; color: var(--ink);
+  border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 rgba(22, 34, 29, 0.18);
+}
+.btn--secondary:hover { background: var(--surface); transform: translate(-1px, -1px); }
+.lang-btn {
+  height: 38px; padding: 0 12px; border-radius: 6px;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--ink); font: 600 13px/1 var(--font); cursor: pointer;
+}
+.lang-btn:hover { background: var(--surface); border-color: var(--bronze); }
+
+/* Sections */
+.section { padding: 72px 0; }
+.section--alt { background: var(--surface); border-block: 1px solid var(--border); }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px; border-radius: 4px;
+  background: var(--bronze-soft); color: #7B5A27;
+  font-size: 13px; font-weight: 600; margin-bottom: 16px;
+}
+.section__head { max-width: 680px; margin-bottom: 40px; }
+.section__head h2 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 10px; }
+.section__head p { margin: 0; color: var(--muted); }
+
+/* Hero */
+.hero { padding: 76px 0 64px; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(30px, 4.2vw, 46px); margin-bottom: 16px; }
+.hero__lead { font-size: 17px; color: var(--muted); margin: 0 0 28px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.proof-bar {
+  display: flex; flex-wrap: wrap; gap: 20px;
+  margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13.5px; color: var(--muted);
+}
+.proof-bar strong { color: var(--ink); font-weight: 700; }
+
+/* Estimator Card */
+.card {
+  background: #ffffff;
+  border: 1.5px solid var(--ink);
+  box-shadow: 5px 5px 0 rgba(22, 34, 29, 0.14);
+  border-radius: 8px;
+  padding: 24px;
+}
+.est__title { font-size: 17px; margin-bottom: 4px; }
+.est__sub { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; }
+.field { display: grid; gap: 6px; margin-bottom: 14px; font-size: 13.5px; font-weight: 600; }
+.field select {
+  height: 42px; padding: 0 12px; border-radius: 6px;
+  border: 1.5px solid rgba(22, 34, 29, 0.25); background: var(--bg);
+  color: var(--ink); font: 600 14px/1 var(--font);
+}
+.est__result {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);
+}
+.stat-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: 12px; text-align: center;
+}
+.stat-box span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.stat-box strong { font-size: 17px; color: var(--accent); }
+
+/* Portfolio Grid */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.sample-card {
+  background: #ffffff; border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 rgba(22, 34, 29, 0.12);
+  border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
+}
+.sample-card__img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-bottom: 1px solid var(--border); }
+.sample-card__body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.sample-card__tag {
+  align-self: flex-start; padding: 3px 10px; border-radius: 4px;
+  background: #e6f0ec; color: var(--accent); font-size: 12px; font-weight: 600;
+}
+.sample-card__body h3 { font-size: 18px; }
+.sample-card__body p { margin: 0; font-size: 14.5px; color: var(--muted); flex: 1; }
+.sample-card__links { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
+.sample-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 6px; font-size: 13.5px; font-weight: 600;
+  border: 1.5px solid var(--accent); color: var(--accent); background: #ffffff;
+}
+.sample-link:hover { background: var(--accent); color: #ffffff; }
+
+/* Pricing */
+.price-card {
+  background: #ffffff; border: 1.5px solid var(--ink);
+  border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 14px;
+}
+.price-card--featured { box-shadow: 5px 5px 0 var(--accent); border-color: var(--accent); }
+.price-card__amt { font-size: 26px; font-weight: 700; color: var(--accent); }
+.price-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; color: var(--muted); flex: 1; }
+.price-card li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+/* FAQ & Footer */
+.faq-item {
+  background: #ffffff; border: 1.5px solid rgba(22, 34, 29, 0.16);
+  border-radius: 8px; padding: 20px;
+}
+.faq-item h3 { font-size: 16.5px; margin-bottom: 8px; }
+.faq-item p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.footer {
+  background: var(--ink); color: var(--bg); padding: 48px 0 32px;
+}
+.footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
+.footer__note { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(250, 249, 245, 0.14); font-size: 13px; color: #9BA7A1; }
+
+@media (max-width: 900px) {
+  .hero__grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .nav__links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="brand" href="#top">
+      <span class="brand__mark">MG</span>
+      <span data-i18n="brand">محمد الغامدي — استشارات الأعمال</span>
+    </a>
+    <nav class="nav__links" aria-label="التنقل الرئيسي">
+      <a href="#portfolio" data-i18n="nav_work">نماذج الأعمال</a>
+      <a href="#pricing" data-i18n="nav_pricing">الباقات والأسعار</a>
+      <a href="#process" data-i18n="nav_process">آلية العمل</a>
+      <a href="#faq" data-i18n="nav_faq">الأسئلة الشائعة</a>
+    </nav>
+    <div class="nav__actions">
+      <button id="lang-btn" class="lang-btn" type="button">EN</button>
+      <a class="btn btn--primary" href="#contact" data-i18n="nav_cta">اطلب عرض سعر</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="eyebrow" data-i18n="eyebrow">خدمات الأعمال للسوق السعودي · تسليم خلال 48–72 ساعة</span>
+        <h1 data-i18n="hero_h">دراسات جدوى وملفات تعريفية وعروض استثمارية جاهزة للعرض</h1>
+        <p class="hero__lead" data-i18n="hero_lead">أساعد رواد الأعمال والشركات في السعودية على إعداد مستندات تنفيذية مقنعة للمستثمرين وجهات التمويل: دراسات جدوى مع نماذج Excel بمعادلات حية، ملفات تعريفية احترافية (Company Profile)، وعروض استثمارية (Pitch Deck) جاهزة للطباعة.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#portfolio" data-i18n="cta_samples">تصفّح النماذج الحقيقية (PDF)</a>
+          <a class="btn btn--secondary" href="#contact" data-i18n="cta_contact">تواصل مباشرة الآن</a>
+        </div>
+        <div class="proof-bar">
+          <div><strong class="num">4</strong> <span data-i18n="proof_1">عينات تنفيذية قابلة للتحميل</span></div>
+          <div><strong class="num">58+</strong> <span data-i18n="proof_2">معادلة مالية حية في نماذج Excel</span></div>
+          <div><strong class="num">48–72h</strong> <span data-i18n="proof_3">سرعة التسليم الاحترافي</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="est__title" data-i18n="est_h">حاسبة تكلفة ومدة مشروعك</h2>
+        <p class="est__sub" data-i18n="est_sub">اختر نوع الخدمة لمعرفة التكلفة التقديرية ومدة التسليم فورًا.</p>
+        <label class="field">
+          <span data-i18n="est_svc_lbl">نوع الخدمة المطلوبة</span>
+          <select id="est-svc">
+            <option value="feasibility" data-i18n="opt_feas">دراسة جدوى اقتصادية + نموذج Excel حي</option>
+            <option value="profile" data-i18n="opt_prof">ملف تعريفي لشركة (Company Profile PDF)</option>
+            <option value="pitch" data-i18n="opt_pitch">عرض استثماري للمستثمرين (Pitch Deck 16:9)</option>
+            <option value="salla" data-i18n="opt_salla">خطة إطلاق ونموذج مالي لمتجر إلكتروني (سلة)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="est_tier_lbl">مستوى التفاصيل</span>
+          <select id="est-tier">
+            <option value="starter" data-i18n="opt_t1">باقة الإطلاق (مختصرة وتنفيذية)</option>
+            <option value="standard" selected data-i18n="opt_t2">الباقة المتكاملة (للمستثمرين والتمويل)</option>
+            <option value="executive" data-i18n="opt_t3">الباقة التنفيذية الشاملة (عربي + إنجليزي)</option>
+          </select>
+        </label>
+        <div class="est__result">
+          <div class="stat-box">
+            <span data-i18n="est_price_lbl">التكلفة التقديرية</span>
+            <strong id="est-price" class="num">1,800 SAR</strong>
+          </div>
+          <div class="stat-box">
+            <span data-i18n="est_time_lbl">مدة التسليم</span>
+            <strong id="est-time">3 أيام عمل</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="portfolio">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 data-i18n="port_h">نماذج حقيقية من الأعمال (قابلة للعرض والتحميل)</h2>
+        <p data-i18n="port_lead">اطّلع على جودة التنسيق والطباعة العربية والأرقام المالية بنفسك قبل بدء مشروعك.</p>
+      </div>
+      <div class="grid-2">
+        <article class="sample-card">
+          <img class="sample-card__img" src="files/cover_1_feasibility_study.png" alt="غلاف دراسة جدوى اقتصادية لمقهى مختص في الرياض">
+          <div class="sample-card__body">
+            <span class="sample-card__tag" data-i18n="s1_tag">دراسة جدوى + Excel حي</span>
+            <h3 data-i18n="s1_h">دراسة جدوى اقتصادية ومالية لمشروع مقهى مختص في الرياض</h3>
+            <p data-i18n="s1_p">تحليل السوق والمنافسين، نموذج العمل، خطة التشغيل، وتوقعات مالية لـ 3 سنوات مع ملف Excel من 4 أوراق و58 معادلة حية.</p>
+            <div class="sample-card__links">
+              <a class="sample-link" href="files/sample_1_feasibility_study.pdf" target="_blank" rel="noopener" data-i18n="btn_pdf">عرض الدراسة (PDF)</a>
+              <a class="sample-link" href="files/sample_1_financial_model.xlsx" download data-i18n="btn_xlsx">تحميل نموذج Excel</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sample-card">
+          <img class="sample-card__img" src="files/cover_2_company_profile.png" alt="غلاف ملف تعريفي لشركة مقاولات وتطوير عقاري">
+          <div class="sample-card__body">
+            <span class="sample-card__tag" data-i18n="s2_tag">ملف تعريفي (Company Profile)</span>
+            <h3 data-i18n="s2_h">ملف تعريفي تنفيذي لشركة مقاولات وتطوير عقاري</h3>
+            <p data-i18n="s2_p">صياغة وتصميم ملف تعريفي موجه للشركات والمناقصات السعودية، يشمل الرؤية، الخدمات، سابقة الأعمال، وهوية بصرية متناسقة.</p>
+            <div class="sample-card__links">
+              <a class="sample-link" href="files/sample_2_company_profile.pdf" target="_blank" rel="noopener" data-i18n="btn_pdf_prof">عرض الملف التعريفي (PDF)</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sample-card">
+          <img class="sample-card__img" src="files/cover_3_pitch_deck.png" alt="غلاف عرض استثماري Pitch Deck لمشروع تقني سعودي">
+          <div class="sample-card__body">
+            <span class="sample-card__tag" data-i18n="s3_tag">عرض استثماري (Pitch Deck)</span>
+            <h3 data-i18n="s3_h">عرض استثماري (16:9) جاهز لجولات التمويل في السعودية</h3>
+            <p data-i18n="s3_p">عرض منسّق يبرز المشكلة والحل، حجم السوق السعودي (TAM/SAM/SOM)، نموذج الإيرادات، وخطة استخدام التمويل.</p>
+            <div class="sample-card__links">
+              <a class="sample-link" href="files/sample_3_pitch_deck.pdf" target="_blank" rel="noopener" data-i18n="btn_pdf_pitch">عرض الـ Pitch Deck (PDF)</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sample-card">
+          <img class="sample-card__img" src="files/cover_4_salla_ecommerce_plan.png" alt="غلاف خطة عمل ونموذج مالي لمتجر إلكتروني على سلة">
+          <div class="sample-card__body">
+            <span class="sample-card__tag" data-i18n="s4_tag">خطة تجارة إلكترونية</span>
+            <h3 data-i18n="s4_h">خطة عمل ونموذج مالي لإطلاق متجر إلكتروني على سلة</h3>
+            <p data-i18n="s4_p">خطة تشغيلية وتسويقية ومالية تشمل تسعير المنتجات، تكلفة الاستحواذ، هامش الربح الصافي، وخطة النمو للربع الأول.</p>
+            <div class="sample-card__links">
+              <a class="sample-link" href="files/sample_4_salla_ecommerce_plan.pdf" target="_blank" rel="noopener" data-i18n="btn_pdf_plan">عرض الخطة (PDF)</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 data-i18n="pr_h">باقات شفافة تناسب مرحلة مشروعك</h2>
+        <p data-i18n="pr_lead">بدون رسوم خفية، ومع تعديلات مجانية حتى تطابق المستندات توقعاتك 100%.</p>
+      </div>
+      <div class="grid-3">
+        <article class="price-card">
+          <h3 data-i18n="p1_h">ملف تعريفي (Company Profile)</h3>
+          <div class="price-card__amt num">900 – 1,500 SAR</div>
+          <ul>
+            <li data-i18n="p1_1">صياغة عربية تنفيذية خالية من الحشو</li>
+            <li data-i18n="p1_2">تصميم فخم متوافق مع هويتك البصرية</li>
+            <li data-i18n="p1_3">ملف PDF جاهز للطباعة والإرسال للمناقصات</li>
+            <li data-i18n="p1_4">التسليم خلال 48 ساعة عمل</li>
+          </ul>
+          <a class="btn btn--secondary" href="#contact" data-i18n="btn_order">اطلب الباقة</a>
+        </article>
+
+        <article class="price-card price-card--featured">
+          <h3 data-i18n="p2_h">دراسة جدوى + نموذج Excel حي</h3>
+          <div class="price-card__amt num">1,800 – 3,500 SAR</div>
+          <ul>
+            <li data-i18n="p2_1">تحليل السوق السعودي والمنافسين والتسعير</li>
+            <li data-i18n="p2_2">ملف Excel بـ 4 أوراق ومعادلات حية قابلة للتعديل</li>
+            <li data-i18n="p2_3">حساب نقطة التعادل والتدفقات النقدية لـ 3 سنوات</li>
+            <li data-i18n="p2_4">تقرير PDF تنفيذي جاهز للمستثمرين والتمويل</li>
+          </ul>
+          <a class="btn btn--primary" href="#contact" data-i18n="btn_order_pop">اطلب الباقة الأكثر طلبًا</a>
+        </article>
+
+        <article class="price-card">
+          <h3 data-i18n="p3_h">عرض استثماري (Pitch Deck)</h3>
+          <div class="price-card__amt num">1,500 – 2,500 SAR</div>
+          <ul>
+            <li data-i18n="p3_1">10 إلى 14 شريحة تنفيذية بنسبة 16:9</li>
+            <li data-i18n="p3_2">حجم السوق ونموذج الإيرادات وتوزيع التمويل</li>
+            <li data-i18n="p3_3">لغة عربية أو إنجليزية أو ثنائية اللغة</li>
+            <li data-i18n="p3_4">التسليم خلال 48–72 ساعة عمل</li>
+          </ul>
+          <a class="btn btn--secondary" href="#contact" data-i18n="btn_order">اطلب الباقة</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="process">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 data-i18n="proc_h">كيف ننجز مشروعك في 3 خطوات بسيطة؟</h2>
+      </div>
+      <div class="grid-3">
+        <div class="faq-item">
+          <h3 data-i18n="st1_h">1. استلام المعطيات (5 دقائق)</h3>
+          <p data-i18n="st1_p">تزودني بفكرة المشروع والمدينة والميزانية التقديرية والغرض من المستند.</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-i18n="st2_h">2. التحليل المالي والتصميم</h3>
+          <p data-i18n="st2_p">نبني النموذج المالي بمعادلات حية وننسق التقرير بأسلوب تنفيذي فخم يليق بعلامتك.</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-i18n="st3_h">3. المراجعة والتسليم النهائي</h3>
+          <p data-i18n="st3_p">تستلم الملفات بصيغة PDF وExcel مع جولتين من التعديلات المجانية لضمان الرضا التام.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 data-i18n="faq_h">الأسئلة الشائعة</h2>
+      </div>
+      <div class="grid-2">
+        <div class="faq-item">
+          <h3 data-i18n="fq1_q">هل ملف Excel قابل للتعديل لاحقًا؟</h3>
+          <p data-i18n="fq1_a">نعم 100%. جميع الأرقام مربوطة بمعادلات حية؛ بمجرد تعديل سعر منتج أو إيجار تتحدث الإيرادات وصافي الربح ونقطة التعادل تلقائيًّا.</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-i18n="fq2_q">هل المستندات مناسبة للعرض على المستثمرين وجهات التمويل؟</h3>
+          <p data-i18n="fq2_a">نعم، تُصاغ وتُبنى وفق معايير العروض التنفيذية في السوق السعودي، مع إمكانية تعديلها لتناسب متطلبات بنك التنمية أو الصناديق.</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-i18n="fq3_q">كم مدة تنفيذ المشروع؟</h3>
+          <p data-i18n="fq3_a">الملف التعريفي والعرض الاستثماري خلال 48 ساعة، ودراسة الجدوى الكاملة مع نموذج Excel خلال 48 إلى 72 ساعة عمل.</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-i18n="fq4_q">كيف أبدأ طلبي الآن؟</h3>
+          <p data-i18n="fq4_a">اضغط على زر التواصل المباشر بالبريد الإلكتروني أدناه وأرسل نبذة قصيرة عن مشروعك، وسأرد عليك بخطة العمل والسعر الدقيق خلال ساعات.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="footer__row">
+      <div>
+        <h2 style="color:#FAF9F5; margin-bottom:6px;" data-i18n="ct_h">جاهز تبدأ مشروعك بمستندات احترافية؟</h2>
+        <p style="margin:0; color:#9BA7A1;" data-i18n="ct_p">أرسل تفاصيل مشروعك مباشرة وسأعود لك بعرض واضح خلال ساعات.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="mailto:mkag1610@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9%20%D8%AC%D8%AF%D9%88%D9%89%20%D8%A3%D9%88%20%D9%85%D9%84%D9%81%20%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A" data-i18n="ct_email">راسلني عبر البريد (mkag1610@gmail.com)</a>
+      </div>
+    </div>
+    <div class="footer__note" data-i18n="foot_note">
+      © 2026 محمد الغامدي (Mohammed Al-Ghamdi) — إعداد دراسات الجدوى، النماذج المالية، والملفات التعريفية للسوق السعودي.
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var pricing = {
+    feasibility: { starter: ['900 SAR', '2 أيام عمل', '2 business days'], standard: ['1,800 SAR', '3 أيام عمل', '3 business days'], executive: ['3,500 SAR', '4 أيام عمل', '4 business days'] },
+    profile:     { starter: ['500 SAR', '24–48 ساعة', '24–48 hours'],    standard: ['900 SAR', '48 ساعة', '48 hours'],       executive: ['1,800 SAR', '3 أيام عمل', '3 business days'] },
+    pitch:       { starter: ['750 SAR', '48 ساعة', '48 hours'],         standard: ['1,500 SAR', '48–72 ساعة', '48–72 hours'], executive: ['2,500 SAR', '3 أيام عمل', '3 business days'] },
+    salla:       { starter: ['650 SAR', '48 ساعة', '48 hours'],         standard: ['1,200 SAR', '48–72 ساعة', '48–72 hours'], executive: ['2,200 SAR', '3 أيام عمل', '3 business days'] }
+  };
+  var lang = 'ar';
+  var en = {
+    brand: 'Mohammed Al-Ghamdi — Business Advisory',
+    nav_work: 'Portfolio',
+    nav_pricing: 'Pricing',
+    nav_process: 'Process',
+    nav_faq: 'FAQ',
+    nav_cta: 'Request a Quote',
+    eyebrow: 'Saudi Market Business Deliverables · 48–72h Turnaround',
+    hero_h: 'Feasibility Studies, Company Profiles & Investor Pitch Decks',
+    hero_lead: 'Executive-grade Saudi market deliverables built for investors and financing bodies: feasibility studies with live-formula Excel models, company profiles, and print-ready 16:9 pitch decks.',
+    cta_samples: 'View Real Samples (PDF)',
+    cta_contact: 'Get in Touch',
+    proof_1: 'downloadable executive samples',
+    proof_2: 'live financial formulas in Excel',
+    proof_3: 'fast executive turnaround',
+    est_h: 'Instant Project Cost & Timeline Estimator',
+    est_sub: 'Select your deliverable and depth to see a transparent SAR estimate.',
+    est_svc_lbl: 'Deliverable Type',
+    opt_feas: 'Feasibility Study + Live Excel Model',
+    opt_prof: 'Company Profile (Executive PDF)',
+    opt_pitch: 'Investor Pitch Deck (16:9 PDF)',
+    opt_salla: 'Saudi Salla E-Commerce Business Plan',
+    est_tier_lbl: 'Depth & Scope',
+    opt_t1: 'Launch Package (Concise Executive)',
+    opt_t2: 'Standard Package (Investors & Financing)',
+    opt_t3: 'Executive Bilingual (AR + EN)',
+    est_price_lbl: 'Estimated Fee',
+    est_time_lbl: 'Turnaround',
+    port_h: 'Real Portfolio Samples (View & Download)',
+    port_lead: 'Inspect typography, financial rigor, and layout quality before starting your project.',
+    s1_tag: 'Feasibility + Live Excel',
+    s1_h: 'Specialty Coffee Shop Feasibility Study — Riyadh',
+    s1_p: 'Saudi market & competitor analysis, operating plan, and 3-year financial projections backed by a 4-sheet, 58-formula Excel model.',
+    btn_pdf: 'View Study (PDF)',
+    btn_xlsx: 'Download Excel Model',
+    s2_tag: 'Company Profile',
+    s2_h: 'Executive Profile — Saudi Contracting & Real Estate Firm',
+    s2_p: 'B2B & tender-ready company profile covering vision, capabilities, project track record, and clean brand layout.',
+    btn_pdf_prof: 'View Profile (PDF)',
+    s3_tag: 'Investor Pitch Deck',
+    s3_h: '16:9 Investor Pitch Deck for a Saudi Tech Venture',
+    s3_p: 'Structured deck covering problem/solution, Saudi market sizing (TAM/SAM/SOM), revenue model, and use of funds.',
+    btn_pdf_pitch: 'View Pitch Deck (PDF)',
+    s4_tag: 'E-Commerce Plan',
+    s4_h: 'Launch Plan & Financial Model — Saudi Salla Store',
+    s4_p: 'Unit economics, pricing, CAC, net margins, and Q1 launch roadmap tailored for Salla merchants.',
+    btn_pdf_plan: 'View Plan (PDF)',
+    pr_h: 'Transparent Packages for Every Stage',
+    pr_lead: 'No hidden fees, with free revisions until the deliverable matches your expectations.',
+    p1_h: 'Company Profile (PDF)',
+    p1_1: 'Sharp executive Arabic/English copy',
+    p1_2: 'Clean layout aligned with your brand identity',
+    p1_3: 'Print-ready & tender-ready PDF',
+    p1_4: '48-hour turnaround',
+    btn_order: 'Request Package',
+    p2_h: 'Feasibility Study + Live Excel',
+    p2_1: 'Saudi market, pricing & competitor analysis',
+    p2_2: '4-sheet editable Excel with live formulas',
+    p2_3: '3-year cash flows & breakeven analysis',
+    p2_4: 'Investor-ready executive PDF report',
+    btn_order_pop: 'Request Most Popular',
+    p3_h: 'Investor Pitch Deck (16:9)',
+    p3_1: '10–14 clean executive slides',
+    p3_2: 'Market sizing, revenue & use of funds',
+    p3_3: 'Arabic, English, or bilingual delivery',
+    p3_4: '48–72 hour turnaround',
+    proc_h: 'How Your Project Gets Delivered in 3 Steps',
+    st1_h: '1. Project Brief (5 Minutes)',
+    st1_p: 'Share your project idea, city, estimated budget, and target audience.',
+    st2_h: '2. Financial Modeling & Design',
+    st2_p: 'We build the live-formula Excel model and design a crisp executive PDF.',
+    st3_h: '3. Review & Final Handover',
+    st3_p: 'Receive PDF + editable Excel with two free revision rounds.',
+    faq_h: 'Frequently Asked Questions',
+    fq1_q: 'Is the Excel financial model editable?',
+    fq1_a: 'Yes, 100%. Every sheet uses live formulas so changing rent, pricing, or volume updates revenue, net profit, and breakeven automatically.',
+    fq2_q: 'Are deliverables ready for investors and Saudi financing entities?',
+    fq2_a: 'Yes, structured to Saudi executive standards and adaptable to investor or financing body templates.',
+    fq3_q: 'How fast is delivery?',
+    fq3_a: 'Company profiles and pitch decks take 48 hours; full feasibility studies with Excel take 48–72 business hours.',
+    fq4_q: 'How do I start my order?',
+    fq4_a: 'Click the email button below with a brief overview of your project and receive a clear quote within hours.',
+    ct_h: 'Ready to launch with executive-grade documents?',
+    ct_p: 'Send your project brief directly and receive a clear quote within hours.',
+    ct_email: 'Email Me Directly (mkag1610@gmail.com)',
+    foot_note: '© 2026 Mohammed Al-Ghamdi — Saudi Market Feasibility Studies, Financial Models & Company Profiles.'
+  };
+  var arCache = {};
+  var svcEl = document.getElementById('est-svc');
+  var tierEl = document.getElementById('est-tier');
+  function updateEst() {
+    var row = pricing[svcEl.value][tierEl.value];
+    document.getElementById('est-price').textContent = row[0];
+    document.getElementById('est-time').textContent = lang === 'en' ? row[2] : row[1];
+  }
+  svcEl.addEventListener('change', updateEst);
+  tierEl.addEventListener('change', updateEst);
+  updateEst();
+
+  var btn = document.getElementById('lang-btn');
+  btn.addEventListener('click', function() {
+    var html = document.documentElement;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    if (lang === 'ar') {
+      nodes.forEach(function(el) {
+        var k = el.getAttribute('data-i18n');
+        if (!(k in arCache)) arCache[k] = el.textContent;
+        if (k in en) el.textContent = en[k];
+      });
+      arCache._t = arCache._t || document.title;
+      document.title = 'Mohammed Al-Ghamdi — Feasibility Studies, Company Profiles & Pitch Decks';
+      html.setAttribute('lang', 'en'); html.setAttribute('dir', 'ltr');
+      btn.textContent = 'عربي'; lang = 'en';
+    } else {
+      nodes.forEach(function(el) {
+        var k = el.getAttribute('data-i18n');
+        if (k in arCache) el.textContent = arCache[k];
+      });
+      if (arCache._t) document.title = arCache._t;
+      html.setAttribute('lang', 'ar'); html.setAttribute('dir', 'rtl');
+      btn.textContent = 'EN'; lang = 'ar';
+    }
+    updateEst();
+  });
+})();
+</script>
+</body>
+</html>
