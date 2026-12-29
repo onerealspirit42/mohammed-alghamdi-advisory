@@ -105,6 +105,23 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
   color: var(--ink); font: 600 13px/1 var(--font); cursor: pointer;
 }
 .lang-btn:hover { background: var(--surface); border-color: var(--bronze); }
+.nav__toggle {
+  display: none; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 6px;
+  border: 1.5px solid var(--border); background: #ffffff;
+  color: var(--ink); font-size: 20px; cursor: pointer;
+}
+.mobile-menu {
+  display: none; flex-direction: column; gap: 6px;
+  padding: 14px 24px 18px; background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.mobile-menu.is-open { display: flex; }
+.mobile-menu a {
+  padding: 10px 12px; border-radius: 6px; font-weight: 600; font-size: 15px;
+  color: var(--ink); background: var(--surface);
+}
+.mobile-menu a:hover { background: #e6f0ec; color: var(--accent); }
 
 /* Sections */
 .section { padding: 72px 0; }
@@ -225,6 +242,7 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
 @media (max-width: 900px) {
   .hero__grid, .grid-2, .grid-3, .grid-4, .contact-grid, .legal-grid { grid-template-columns: 1fr; }
   .nav__links { display: none; }
+  .nav__toggle { display: inline-flex; }
 }
 </style>
 </head>
@@ -245,16 +263,25 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
     </nav>
     <div class="nav__actions">
       <button id="lang-btn" class="lang-btn" type="button">EN</button>
-      <a class="btn btn--wa" href="#contact" data-i18n="nav_cta">اطلب عرض سعر</a>
+      <a class="btn btn--wa" href="https://wa.me/966556168722" target="_blank" rel="noopener" data-i18n="nav_cta">اطلب عبر واتساب</a>
+      <button id="nav-toggle" class="nav__toggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mobile-menu">☰</button>
     </div>
   </div>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="قائمة الجوال">
+    <a href="#portfolio" data-i18n="nav_work">نماذج الأعمال</a>
+    <a href="#pricing" data-i18n="nav_pricing">الباقات والأسعار</a>
+    <a href="#process" data-i18n="nav_process">آلية العمل والدفع</a>
+    <a href="#faq" data-i18n="nav_faq">الأسئلة الشائعة</a>
+    <a href="#contact" data-i18n="cta_contact">اطلب عرض سعر فوري</a>
+    <a href="#legal" data-i18n="nav_legal">الخصوصية والشروط</a>
+  </nav>
 </header>
 
 <main id="top">
   <section class="hero">
     <div class="wrap hero__grid">
       <div>
-        <span class="eyebrow" data-i18n="eyebrow">السوق السعودي · تسليم خلال 48–72 ساعة · جولتا تعديل مجانيتان</span>
+        <span class="eyebrow" data-i18n="eyebrow">السوق السعودي · تسليم خلال 48–96 ساعة عمل · جولتا تعديل مجانيتان</span>
         <h1 data-i18n="hero_h">دراسات جدوى، نماذج Excel حية، وملفات تعريفية جاهزة للعرض</h1>
         <p class="hero__lead" data-i18n="hero_lead">أساعد رواد الأعمال والمؤسسات في السعودية على إعداد مستندات عمل تخطيطية واضحة: دراسات جدوى اقتصادية لـ 5 سنوات مع نماذج Excel محاسبية (قائمة دخل + تدفقات نقدية + ميزانية + VAT 15% وإهلاك)، ملفات تعريفية للشركات، عروض استثمارية (16:9)، وخطط متاجر سلة.</p>
         <div class="btn-row">
@@ -263,8 +290,8 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
         </div>
         <div class="proof-bar">
           <div><strong class="num">4</strong> <span data-i18n="proof_1">نماذج حقيقية قابلة للتحميل</span></div>
-          <div><strong class="num">249</strong> <span data-i18n="proof_2">معادلة حية في نموذج Excel الموحّد</span></div>
-          <div><strong class="num">50% / 50%</strong> <span data-i18n="proof_3">دفع مرحلي أو عبر ضمان منصة مستقل</span></div>
+          <div><strong class="num">285</strong> <span data-i18n="proof_2">معادلة حية في نموذج Excel الموحّد</span></div>
+          <div><strong class="num">50% / 50%</strong> <span data-i18n="proof_3">دفع مرحلي أو عبر ضمان منصات العمل الحر</span></div>
         </div>
       </div>
 
@@ -299,7 +326,7 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
           </div>
         </div>
         <div class="btn-row">
-          <a id="est-wa-btn" class="btn btn--wa btn--full" href="#contact" data-i18n="est_order_btn">أرسل هذا الطلب فورًا عبر واتساب أو النموذج</a>
+          <a id="est-wa-btn" class="btn btn--wa btn--full" href="https://wa.me/966556168722" target="_blank" rel="noopener" data-i18n="est_order_btn">أرسل هذا الطلب مباشرة عبر واتساب</a>
         </div>
       </div>
     </div>
@@ -317,10 +344,10 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
           <div class="sample-card__body">
             <span class="sample-card__tag" data-i18n="s1_tag">دراسة جدوى + Excel حي (5 سنوات)</span>
             <h3 data-i18n="s1_h">دراسة جدوى اقتصادية ومالية لمشروع مقهى مختص في الرياض</h3>
-            <p data-i18n="s1_p">توقعات مالية لـ 5 سنوات (2027–2031) مع ملف Excel من 5 أوراق و249 معادلة حية: قائمة دخل، تدفقات نقدية، ميزانية متوازنة 0.00، جدول إهلاك، وجدول VAT 15% مستقل.</p>
+            <p data-i18n="s1_p">توقعات مالية لـ 5 سنوات (2027–2031) مع ملف Excel من 5 أوراق و285 معادلة حية: قائمة دخل، تدفقات نقدية، ميزانية متوازنة 0.00، إهلاك، مخصص نهاية خدمة EOSB، وعاء زكوي ZATCA، وجدول VAT 15% مستقل.</p>
             <div class="sample-card__links">
               <a class="sample-link" href="files/sample_1_feasibility_study.pdf" target="_blank" rel="noopener" data-i18n="btn_pdf">عرض الدراسة (PDF)</a>
-              <a class="sample-link" href="files/sample_1_financial_model.xlsx" download data-i18n="btn_xlsx">تحميل نموذج Excel (249 معادلة)</a>
+              <a class="sample-link" href="files/sample_1_financial_model.xlsx" download data-i18n="btn_xlsx">تحميل نموذج Excel (285 معادلة)</a>
             </div>
           </div>
         </article>
@@ -368,7 +395,7 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
     <div class="wrap">
       <div class="section__head">
         <h2 data-i18n="pr_h">الباقات الأربع الموحّدة (مطابقة 100% للحاسبة)</h2>
-        <p data-i18n="pr_lead">أسعار واضحة بدون رسوم خفية، تشمل جولتين مجانيتين من التعديلات خلال 7 أيام من التسليم.</p>
+        <p data-i18n="pr_lead">أسعار واضحة بالريال السعودي بدون رسوم خفية (مقدم الخدمة فرد غير مسجل في ضريبة القيمة المضافة لكون الإيرادات دون حد التسجيل الإلزامي 375,000 ريال)، وتشمل جولتين مجانيتين من التعديلات خلال 7 أيام.</p>
       </div>
       <div class="grid-4" id="packages-grid">
         <!-- Rendered dynamically from the single authoritative CATALOG below -->
@@ -389,7 +416,7 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
         </div>
         <div class="info-box">
           <h3 data-i18n="st2_h">2. الدفع المرحلي الآمن (50% / 50%)</h3>
-          <p data-i18n="st2_p">يُدفع 50% عند اعتماد النطاق (أو كامل المبلغ عبر ضمان منصة «مستقل»)، و50% المتبقية بعد معاينة المسودة والموافقة عليها.</p>
+          <p data-i18n="st2_p">يُدفع 50% عند اعتماد النطاق (أو كامل المبلغ عبر ضمان منصات العمل الحر عند الطلب)، و50% المتبقية بعد معاينة المسودة والموافقة عليها.</p>
         </div>
         <div class="info-box">
           <h3 data-i18n="st3_h">3. التسليم وجولتا تعديل مجانيتان</h3>
@@ -429,7 +456,7 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
     <div class="wrap">
       <div class="section__head">
         <h2 data-i18n="ct_h">اطلب عرض سعر فوري لمشروعك</h2>
-        <p data-i18n="ct_p">املأ 4 حقول سريعة لتجهيز رسالتك فورًا وإرسالها عبر واتساب أو تيليجرام أو البريد الإلكتروني.</p>
+        <p data-i18n="ct_p">املأ 4 حقول سريعة لتجهيز رسالتك فورًا وإرسالها مباشرة عبر واتساب (+966 55 616 8722) أو نسخها أو إرسالها بالبريد الإلكتروني.</p>
       </div>
       <div class="contact-grid">
         <form class="card" id="inquiry-form" novalidate>
@@ -462,8 +489,8 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
           <ul style="margin:0 0 16px; padding:0; list-style:none; display:grid; gap:10px; font-size:14.5px; color:var(--muted);">
             <li data-i18n="tr_1">• <strong>مقدّم الخدمة:</strong> محمد الغامدي (Mohammed Al-Ghamdi) — المملكة العربية السعودية.</li>
             <li data-i18n="tr_2">• <strong>نطاق العمل:</strong> إعداد مستندات أعمال ونماذج مالية تخطيطية (Excel + PDF) بناءً على معطيات العميل.</li>
-            <li data-i18n="tr_3">• <strong>الدفع والضمان:</strong> 50% مقدمًا + 50% عند اعتماد المسودة، أو عبر ضمان منصة «مستقل» بالكامل.</li>
-            <li data-i18n="tr_4">• <strong>التعديلات والإلغاء:</strong> جولتان مجانيتان خلال 7 أيام من التسليم؛ ويمكن إلغاء الطلب قبل بدء التنفيذ واسترداد الدفعة المقدمة كاملة.</li>
+            <li data-i18n="tr_3">• <strong>الدفع والضمان:</strong> 50% مقدمًا + 50% عند اعتماد المسودة، أو عبر ضمان منصات العمل الحر عند الطلب.</li>
+            <li data-i18n="tr_4">• <strong>التعديلات والضريبة:</strong> جولتان مجانيتان خلال 7 أيام؛ الأسعار نهائية (غير خاضعة لـ VAT لأن المقدم فرد دون حد 375,000 ريال).</li>
             <li data-i18n="tr_5">• <strong>البريد المباشر:</strong> <bdi dir="ltr">gharrsan@gmail.com</bdi> · <strong>واتساب:</strong> <bdi dir="ltr">+966 55 616 8722</bdi></li>
           </ul>
           <p style="margin:0; font-size:13px; color:var(--muted); padding-top:12px; border-top:1px solid var(--border);" data-i18n="tr_note">
@@ -481,7 +508,7 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
     <div class="legal-grid">
       <div class="legal-card">
         <h3 data-i18n="l1_h">سياسة الخصوصية (PDPL)</h3>
-        <p data-i18n="l1_p">تُجمع بيانات المشروع فقط لإعداد المستند المطلوب ولا تُباع أو تُشارك مع أطراف ثالثة. في حال استخدام أدوات مساعدة خارجية، يتم إخفاء البيانات التعريفية الحساسة أو أخذ موافقة العميل المسبقة. تُحذف ملفات المشروع نهائيًّا عند طلب العميل أو بعد 90 يومًا من التسليم.</p>
+        <p data-i18n="l1_p">تُجمع بيانات المشروع فقط لإعداد المستند المطلوب ولا تُباع أو تُشارك مع أطراف ثالثة. في حال استخدام أدوات صياغة مساعدة مستضافة خارج المملكة، يتم إخفاء البيانات التعريفية الحساسة مسبقًا أو أخذ موافقتك الخطية (وفق المادة 29 من نظام PDPL). لطلبات الخصوصية والحذف الفوري: gharrsan@gmail.com (تُحذف الملفات تلقائيًّا خلال 90 يومًا).</p>
       </div>
       <div class="legal-card">
         <h3 data-i18n="l2_h">إخلاء المسؤولية وحدود الخدمة</h3>
@@ -624,7 +651,7 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
     nav_faq: 'FAQ',
     nav_legal: 'Privacy & Terms',
     nav_cta: 'Request Quote',
-    eyebrow: 'Saudi Market · 48–72h Turnaround · 2 Free Revision Rounds',
+    eyebrow: 'Saudi Market · 48–96 Business Hours Turnaround · 2 Free Revision Rounds',
     hero_h: 'Feasibility Studies, Live Excel Models & Company Profiles',
     hero_lead: 'Executive planning documents built for Saudi entrepreneurs and companies: 5-year feasibility studies with reconciled Excel models (Income Statement, Cash Flow, Balance Sheet, Depreciation & 15% VAT), company profiles, 16:9 pitch decks, and Salla store plans.',
     cta_samples: 'View Real Samples (PDF + Excel)',
@@ -645,14 +672,14 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
     opt_t3: 'Executive Bilingual (AR + EN)',
     est_price_lbl: 'Unified Fee',
     est_time_lbl: 'Turnaround',
-    est_order_btn: 'Send This Quote via WhatsApp or Form',
+    est_order_btn: 'Send This Quote Directly via WhatsApp',
     port_h: 'Real Portfolio Samples (View & Download)',
     port_lead: 'Inspect layout typography and full accounting rigor in Excel before starting your project.',
     s1_tag: 'Feasibility + Live Excel (5 Years)',
     s1_h: 'Specialty Coffee Shop Feasibility Study — Riyadh',
-    s1_p: '5-year projections (2027–2031) backed by a 5-sheet, 249-formula Excel model: Income Statement, Cash Flow, 0.00-reconciled Balance Sheet, Depreciation & separate 15% ZATCA VAT schedule.',
+    s1_p: '5-year projections (2027–2031) backed by a 5-sheet, 285-formula Excel model: Income Statement, Cash Flow, 0.00-reconciled Balance Sheet, Depreciation, EOSB, ZATCA Zakat Base & 15% VAT schedule.',
     btn_pdf: 'View Study (PDF)',
-    btn_xlsx: 'Download Excel (249 Formulas)',
+    btn_xlsx: 'Download Excel (285 Formulas)',
     s2_tag: 'Company Profile',
     s2_h: 'Executive Profile — Saudi Contracting & Real Estate Firm',
     s2_p: 'B2B & tender-ready company profile covering vision, capabilities, project track record, and clean brand layout.',
@@ -666,7 +693,7 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
     s4_p: 'Unit economics, pricing, CAC, net margins, and Q1 launch roadmap tailored for Salla & Zid merchants.',
     btn_pdf_plan: 'View Plan (PDF)',
     pr_h: '4 Unified Packages (100% Synced with Estimator)',
-    pr_lead: 'Transparent SAR pricing with zero hidden fees and 2 free revision rounds within 7 days of delivery.',
+    pr_lead: 'Transparent SAR pricing with zero hidden fees (provider is an individual below the 375,000 SAR ZATCA VAT threshold), including 2 free revision rounds within 7 days.',
     proc_h: 'Process, Milestone Payment & Quality Assurance',
     proc_sub: 'Clear steps designed to protect your time and budget from inquiry to final handover.',
     st1_h: '1. Scope & Exact Quote (5 Minutes)',
@@ -685,7 +712,7 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
     fq4_q: 'How do I order quickly from mobile?',
     fq4_a: 'Pick your package in the estimator or form below and tap WhatsApp or Copy Inquiry—no email client required.',
     ct_h: 'Request an Instant Quote for Your Project',
-    ct_p: 'Fill 4 quick fields to generate your formatted request and send via WhatsApp, Copy, or Email.',
+    ct_p: 'Fill 4 quick fields to generate your formatted request and send directly via WhatsApp (+966 55 616 8722), Copy, or Email.',
     frm_svc: 'Selected Service & Package',
     frm_name: 'Your Name or Company',
     frm_city: 'City & Project Sector',
@@ -702,7 +729,7 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
     tr_note: 'Regulatory Notice: We do not claim CMA investment advisory licensing or guarantee profits/financing approval. All financial models are illustrative planning tools.',
     leg_h: 'Privacy (PDPL), Disclaimer & Terms of Service',
     l1_h: 'Privacy Policy (Saudi PDPL)',
-    l1_p: 'Project data is collected solely to prepare your deliverable and is never sold or shared. Any external drafting aid uses anonymized inputs or prior client consent. Files are deleted on request or 90 days post-delivery.',
+    l1_p: 'Project data is collected solely to prepare your deliverable and is never sold or shared. If external drafting tools hosted outside KSA are used, identifying details are anonymized first or explicit written consent is obtained (Saudi PDPL Art. 29). Privacy/deletion contact: gharrsan@gmail.com (auto-deleted within 90 days).',
     l2_h: 'Disclaimer & Scope Boundaries',
     l2_p: 'Feasibility studies and financial models are planning estimates based on client assumptions and public market benchmarks—not licensed CMA investment advice or certified tax/accounting filings.',
     l3_h: 'Revisions, Cancellation & Refund Policy',
@@ -791,7 +818,7 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
     var waBase = WHATSAPP_NUMBER ? ('https://wa.me/' + WHATSAPP_NUMBER + '?text=') : 'https://wa.me/?text=';
     var waUrl = waBase + encodeURIComponent(msg);
     waSendBtn.href = waUrl;
-    estWaBtn.href = '#contact';
+    estWaBtn.href = waUrl;
     var subj = lang === 'en' ? 'Project Quote Request' : 'طلب عرض سعر — مستندات أعمال';
     emailSendBtn.href = 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(msg);
   }
@@ -821,6 +848,32 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
     }
   });
 
+  // Accessible Mobile Navigation Toggle
+  var navToggle = document.getElementById('nav-toggle');
+  var mobileMenu = document.getElementById('mobile-menu');
+  if (navToggle && mobileMenu) {
+    navToggle.addEventListener('click', function() {
+      var open = mobileMenu.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.textContent = open ? '✕' : '☰';
+    });
+    mobileMenu.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        mobileMenu.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.textContent = '☰';
+      });
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+        mobileMenu.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.textContent = '☰';
+        navToggle.focus();
+      }
+    });
+  }
+
   var btn = document.getElementById('lang-btn');
   btn.addEventListener('click', function() {
     var html = document.documentElement;
@@ -828,9 +881,12 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
     if (lang === 'ar') {
       nodes.forEach(function(el) {
         var k = el.getAttribute('data-i18n');
-        if (!(k in arCache)) arCache[k] = el.textContent;
+        if (!(k in arCache)) arCache[k] = el.innerHTML;
         if (k in en) el.textContent = en[k];
       });
+      frmNameEl.placeholder = 'e.g. Abdullah Al-Qahtani';
+      frmCityEl.placeholder = 'e.g. Riyadh — Specialty Coffee / Salla Store / Contracting';
+      frmNotesEl.placeholder = 'Estimated budget or target delivery date...';
       arCache._t = arCache._t || document.title;
       document.title = 'Mohammed Al-Ghamdi — Feasibility Studies, Excel Models & Company Profiles';
       html.setAttribute('lang', 'en'); html.setAttribute('dir', 'ltr');
@@ -838,8 +894,11 @@ bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
     } else {
       nodes.forEach(function(el) {
         var k = el.getAttribute('data-i18n');
-        if (k in arCache) el.textContent = arCache[k];
+        if (k in arCache) el.innerHTML = arCache[k];
       });
+      frmNameEl.placeholder = 'مثال: عبدالله القحطاني';
+      frmCityEl.placeholder = 'مثال: الرياض — مقهى مختص / متجر سلة / مقاولات';
+      frmNotesEl.placeholder = 'الميزانية التقديرية أو موعد التسليم المطلوب...';
       if (arCache._t) document.title = arCache._t;
       html.setAttribute('lang', 'ar'); html.setAttribute('dir', 'rtl');
       btn.textContent = 'EN'; lang = 'ar';
